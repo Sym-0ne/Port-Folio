@@ -14,7 +14,7 @@ const DOCUMENTS = [
     title: 'TP Agilité — Partie 3 : Burndown du Sprint 1',
     summary: "Suivi du Sprint 1 (B3 + B8 + B6-1) : cinq scénarios de burndown comparés, graphique final, analyse des écarts, causes et impacts.",
     type: 'PDF',
-    meta: 'PDF · 4 pages · 483 Ko · décembre 2026',
+    meta: 'PDF · 2 pages · 475 Ko · décembre 2026',
   },
 ];
 
