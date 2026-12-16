@@ -1,0 +1,139 @@
+/* =====================================================================
+   /documents — styles propres à l'espace documents
+   S'appuie sur /assets/styles.css (palette "Terminal Rouge")
+   ===================================================================== */
+
+/* ── Liste des documents ─────────────────────────────── */
+.doc-list {
+  display: grid;
+  gap: 16px;
+  margin: 8px 0 0;
+  padding: 0 !important;
+}
+.doc-list li { padding: 0; margin: 0 !important; }
+.doc-list li::before { display: none !important; }
+
+.doc-item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 24px;
+  color: var(--text-primary);
+  transition: all .3s ease;
+}
+.doc-item:hover {
+  border-color: var(--accent);
+  color: var(--text-primary);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(0,0,0,.3);
+}
+
+.doc-icon {
+  flex: none;
+  width: 48px; height: 56px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-elevated);
+  font-family: var(--font-mono);
+  font-size: .68rem;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 1px;
+}
+
+.doc-body { flex: 1; min-width: 0; }
+.doc-body h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 0 0 4px;
+  color: var(--text-primary);
+}
+.doc-body p {
+  font-size: .88rem;
+  color: var(--text-secondary);
+  margin: 0 0 10px !important;
+  line-height: 1.6;
+}
+.doc-meta {
+  font-family: var(--font-mono);
+  font-size: .72rem;
+  color: var(--text-secondary);
+}
+.doc-arrow {
+  flex: none;
+  font-family: var(--font-mono);
+  color: var(--accent);
+  font-size: 1.1rem;
+  transition: transform .2s ease;
+}
+.doc-item:hover .doc-arrow { transform: translateX(4px); }
+
+/* ── Visionneuse PDF ─────────────────────────────────── */
+.doc-viewer {
+  margin: 32px 0 0;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.doc-viewer object {
+  display: block;
+  width: 100%;
+  height: 82vh;
+  min-height: 560px;
+  border: 0;
+  background: var(--bg-elevated);
+}
+.doc-fallback {
+  padding: 48px 24px;
+  text-align: center;
+}
+.doc-fallback p { margin-bottom: 20px !important; }
+.doc-fallback .hero-actions { justify-content: center; margin-bottom: 0; }
+
+/* Sur mobile, les navigateurs n'affichent pas les PDF intégrés :
+   on masque le cadre et on garde les boutons d'ouverture. */
+.doc-mobile-note { display: none; }
+@media (max-width: 767px), (pointer: coarse) {
+  .doc-viewer object { display: none; }
+  .doc-mobile-note { display: block; }
+}
+
+/* ── Navigation entre documents ──────────────────────── */
+.doc-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 32px;
+}
+.doc-nav a,
+.doc-nav span {
+  display: block;
+  padding: 16px 20px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-surface);
+}
+.doc-nav a { color: var(--text-primary); transition: border-color .2s; }
+.doc-nav a:hover { border-color: var(--accent); color: var(--text-primary); }
+.doc-nav span { opacity: .4; }
+.doc-nav .next { text-align: right; }
+.doc-nav .lbl {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: .7rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+.doc-nav .ttl { font-size: .9rem; font-weight: 500; }
+@media (max-width: 599px) {
+  .doc-nav { grid-template-columns: 1fr; }
+  .doc-nav .next { text-align: left; }
+}
