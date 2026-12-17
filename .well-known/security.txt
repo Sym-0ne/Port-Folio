@@ -1,0 +1,6 @@
+# Signalement de vulnérabilités — simonboissonnet.fr (RFC 9116)
+Contact: mailto:simon.boissonnet28@gmail.com
+Expires: 2027-12-16T00:00:00.000Z
+Preferred-Languages: fr, en
+Canonical: https://simonboissonnet.fr/.well-known/security.txt
+Policy: https://github.com/Sym-0ne/Port-Folio/blob/main/SECURITY.md

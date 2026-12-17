@@ -38,6 +38,9 @@ Aucune dépendance npm, aucun build step — un simple `git push` met à jour le
 ├── humans.txt                                  Crédits humains
 ├── CNAME                                       simonboissonnet.fr
 ├── google80a33fc5a3186775.html                 Validation Google Search Console
+├── SECURITY.md                                 Politique de signalement de vulnérabilités
+├── .well-known/security.txt                    Contact sécurité (RFC 9116)
+├── _config.yml                                 Publie .well-known sur GitHub Pages
 ├── LICENSE                                     Licence du code
 └── README.md                                   Ce fichier
 ```
