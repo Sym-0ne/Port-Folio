@@ -8,6 +8,12 @@
      3. ajouter une entrée dans DOCUMENTS ci-dessous (l'ordre = ordre d'affichage)
    ===================================================================== */
 
+/* Polices Google chargées sans bloquer le rendu (remplace l'ancien onload="this.media='all'" en ligne, interdit par la CSP) */
+document.querySelectorAll('link[rel="stylesheet"][data-async]').forEach(l => {
+  const enable = () => { l.media = 'all'; };
+  if (l.sheet) enable(); else l.addEventListener('load', enable);
+});
+
 const DOCUMENTS = [
   {
     slug: 'tp-agilite-burndown',
