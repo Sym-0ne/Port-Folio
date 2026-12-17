@@ -1,0 +1,4 @@
+# GitHub Pages (Jekyll) ignore par défaut les dossiers commençant par un point :
+# on inclut explicitement .well-known pour publier /.well-known/security.txt
+include:
+  - .well-known
