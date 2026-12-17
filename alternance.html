@@ -2,6 +2,9 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
+  <!-- Sécurité : GitHub Pages ne permet pas d'en-têtes HTTP personnalisés, la politique est donc posée ici -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; frame-src 'self'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <!-- ═══════════════════════════════════════════
@@ -40,7 +43,7 @@
   <!-- Fonts (non-bloquant) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" media="print" data-async>
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 
   <!-- CSS -->
@@ -371,55 +374,6 @@
   <!-- ═══════════════════════════════════════════
        JAVASCRIPT (minimum : cursor + hamburger)
        ═══════════════════════════════════════════ -->
-  <script>
-    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    (() => {
-      const dot = document.getElementById('cursor-dot');
-      if (reduceMotion || !matchMedia('(pointer: fine)').matches) {
-        dot.style.display = 'none';
-        return;
-      }
-      let mx = -100, my = -100;
-      document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
-      (function loop() {
-        dot.style.left = mx + 'px';
-        dot.style.top = my + 'px';
-        requestAnimationFrame(loop);
-      })();
-      document.querySelectorAll('a, button, input, textarea, label').forEach(el => {
-        el.addEventListener('mouseenter', () => dot.classList.add('hover'));
-        el.addEventListener('mouseleave', () => dot.classList.remove('hover'));
-      });
-    })();
-
-    (() => {
-      const btn = document.getElementById('hamburger');
-      const nav = document.getElementById('navLinks');
-      const overlay = document.getElementById('navOverlay');
-      if (!btn || !nav || !overlay) return;
-
-      function toggle() {
-        const open = btn.classList.toggle('open');
-        nav.classList.toggle('open');
-        overlay.classList.toggle('open');
-        btn.setAttribute('aria-expanded', open);
-        btn.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
-      }
-      function close() {
-        btn.classList.remove('open');
-        nav.classList.remove('open');
-        overlay.classList.remove('open');
-        btn.setAttribute('aria-expanded', false);
-        btn.setAttribute('aria-label', 'Ouvrir le menu');
-      }
-      btn.addEventListener('click', toggle);
-      overlay.addEventListener('click', close);
-      nav.querySelectorAll('a').forEach(a => a.addEventListener('click', close));
-      document.addEventListener('keydown', e => {
-        if (e.key === 'Escape' && nav.classList.contains('open')) close();
-      });
-    })();
-  </script>
+  <script src="/assets/js/site.js"></script>
 </body>
 </html>
